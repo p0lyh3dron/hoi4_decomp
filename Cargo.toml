@@ -1,0 +1,8 @@
+[package]
+name = "hoi4_rust"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+jomini = { version = "0.39", features = ["syntax"] }
+serde = { version = "1", features = ["derive"] }
