@@ -86,13 +86,13 @@ For each decompiled function:
 | `entry` | 0x007c6b50 | ✅ Reversed |
 | `FUN_007c6c40` | 0x007c6c40 | ✅ Reversed |
 | `FUN_007c9b90` | 0x007c9b90 | ✅ Reversed (game main) |
-| `FUN_007df5c0` | 0x007df5c0 | ⬜ TODO — engine subsystem init |
-| `FUN_0371b720` | 0x0371b720 | ⬜ TODO — register init callback |
-| `FUN_007c8e50` | 0x007c8e50 | ⬜ TODO — init callback |
-| `FUN_0376c610` | 0x0376c610 | ⬜ TODO — init |
-| `FUN_037309d0` | 0x037309d0 | ⬜ TODO — init (0x400000) |
-| `FUN_0372d100` | 0x0372d100 | ⬜ TODO — argument parsing |
-| `FUN_02fd9e20` | 0x02fd9e20 | ⬜ TODO — set title |
+| `FUN_007df5c0` | 0x007df5c0 | ✅ Reversed (sets startup timestamp) |
+| `FUN_0371b720` | 0x0371b720 | ✅ Reversed (stores init callback) |
+| `FUN_007c8e50` | 0x007c8e50 | ✅ Reversed (init callback, flag checks) |
+| `FUN_0376c610` | 0x0376c610 | ✅ Reversed (thread init "Main Thread") |
+| `FUN_037309d0` | 0x037309d0 | ✅ Reversed (scratch buffer init, 4MB) |
+| `FUN_0372d100` | 0x0372d100 | ⚠️ Partial — decomp shows operator_new(0x28), needs re-exam |
+| `FUN_02fd9e20` | 0x02fd9e20 | ✅ Reversed (stores title ptr) |
 | `FUN_0326a180` | 0x0326a180 | ⬜ TODO — editor mode |
 | `FUN_03719600` | 0x03719600 | ⬜ TODO — error title |
 | `FUN_035ed4b0` | 0x035ed4b0 | ⬜ TODO — post-init |
@@ -113,10 +113,17 @@ Countries, economy, military, diplomacy, research, focus trees, events.
 
 ## Next steps
 
-1. Decompile `FUN_007df5c0` (0x007df5c0) — engine subsystem init.
-   This is the next function called in the startup sequence.
-2. Then `FUN_007c8e50` (init callback) and `FUN_0376c610`.
-3. Continue down the call chain in `FUN_007c9b90`.
-4. Implement each reversed function in Rust, replacing `todo!()`.
-5. Map the ~60 `DAT_*` feature flags to named globals once their
-   consumers are reversed.
+1. ~~Decompile `FUN_007df5c0`~~ ✅ Done — sets startup timestamp.
+2. ~~Decompile `FUN_0371b720` + `FUN_007c8e50`~~ ✅ Done.
+3. ~~Decompile `FUN_0376c610`~~ ✅ Done — thread init.
+4. ~~Decompile `FUN_037309d0`~~ ✅ Done — scratch buffer (4MB).
+5. ~~Decompile `FUN_02fd9e20`~~ ✅ Done — stores title ptr.
+6. Re-examine `FUN_0372d100` (0x0372d100) — decompilation appears truncated.
+7. Decompile `FUN_0326a180` (0x0326a180) — editor mode.
+8. Decompile `FUN_03719600` (0x03719600) — error title.
+9. Decompile `FUN_035ed4b0` (0x035ed4b0) — post-init.
+10. Decompile `thunk_FUN_032895e0` (0x032895e0) — thunk.
+11. Decompile `FUN_03039640` (0x03039640) — final init.
+12. Decompile `FUN_007d7900` (0x007d7900) — main game loop (Phase 2).
+13. Implement each reversed function in Rust, replacing `todo!()`.
+14. Map the ~60 `DAT_*` feature flags to named globals.

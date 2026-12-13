@@ -12,13 +12,13 @@ entry (0x007c6b50)                          [REVERSED]
   └─ __libc_start_main
        └─ FUN_007c6c40 (0x007c6c40)         [REVERSED]
             └─ FUN_007c9b90 (0x007c9b90)    [REVERSED]
-                 ├─ FUN_007df5c0            [TODO] engine subsystem init
-                 ├─ FUN_0371b720(cb)        [TODO] register init callback
-                 │    └─ FUN_007c8e50       [TODO] init callback
-                 ├─ FUN_0376c610            [TODO] init
-                 ├─ FUN_037309d0(0x400000)  [TODO] init
-                 ├─ FUN_0372d100(argc,argv) [TODO] argument parsing
-                 ├─ FUN_02fd9e20(title)     [TODO] set application title
+                 ├─ FUN_007df5c0            [REVERSED] sets startup timestamp
+                 ├─ FUN_0371b720(cb)        [REVERSED] stores init callback in DAT_04917e20
+                 │    └─ FUN_007c8e50       [REVERSED] init callback (flag checks)
+                 ├─ FUN_0376c610            [REVERSED] thread init "Main Thread"
+                 ├─ FUN_037309d0(0x400000)  [REVERSED] scratch buffer init (4MB)
+                 ├─ FUN_0372d100(argc,argv) [PARTIAL] decomp truncated
+                 ├─ FUN_02fd9e20(title)     [REVERSED] stores title ptr
                  ├─ (CLI flags)              [PARTIAL] -editor/--editor, -error_title, -dump_script_doc
                  ├─ FUN_035ed4b0(1)         [TODO]
                  ├─ thunk_FUN_032895e0(0x20)[TODO]
